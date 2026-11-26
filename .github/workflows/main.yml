@@ -1,0 +1,16 @@
+name: Daily Automation
+on:
+  schedule:
+    - cron: '0 0 * * *' # Runs at midnight every day
+  workflow_dispatch:      # Allows you to run it manually whenever you want
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Run a simple message
+        run: echo "The automation is running successfully!"
+
